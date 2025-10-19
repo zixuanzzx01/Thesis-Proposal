@@ -1,0 +1,290 @@
+% School Choice Presentation (Metropolis theme)
+\documentclass[10pt]{beamer}
+\usetheme[progressbar=frametitle]{metropolis}
+\usepackage{appendixnumberbeamer}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+
+
+%-------------------------------------------------------------------------
+\title{School Redistricting: How Much More Do Parents Pay for Quality Education, and How Can They Pay Less?}
+
+\author{Zixuan Zhou \\ University of Chicago \\ \href{zixuanzhou@uchicago.edu}{zixuanzhou@uchicago.edu}}
+\date{May 20, 2025}
+
+%-------------------------------------------------------------------------
+\begin{document}
+\maketitle
+
+%----------------------------- Roadmap -----------------------------------
+\begin{frame}{Roadmap}
+  \setbeamertemplate{section in toc}[sections numbered]
+  \tableofcontents
+\end{frame}
+
+%========================================================================= 
+\section{Motivation}
+
+\begin{frame}{School attendance boundaries matter}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{images/hearing.png}
+    \caption{Parents Protesting Due to Lost School Access}
+    \label{fig:enter-label}
+\end{figure}
+
+{\footnotesize In 2018, the Chicago Public School Board attempted to replace a local elementary school with a newly opened high school on the Near South Side, which caused shifts in school attendance boundaries, leaving a “Gap” community that lost their original assigned school. This lead to public lawsuits. }
+
+\end{frame}
+
+%========================================================================= 
+\begin{frame}{The problem with fixed boundaries: spatial sorting and school premiums lead to social-economic segregation}
+\begin{itemize}
+      \item \textbf{Attendance boundaries create premiums:}
+      \begin{itemize}
+          \item School quality differs; housing in better school districts often has a “school quality premium” - school quality is often capitalized into housing
+          \item +2.5\% (per 5‑point test‑score) in Boston for schools on the ``good" school side (Black 1999); similar premiums in Chinese cities like Beijing, Hangzhou, Chengdu (Huang 2020; Peng 2021; Tian 2022)
+      \end{itemize}
+      \end{itemize}
+
+\begin{itemize}
+    \item \textbf{Under a proximity-based school enrollment policy, spatial sorting lead to segregation:}
+    \begin{itemize}
+          \item Good schools → housing premium and higher housing prices → high-income households move in and squeeze out lower-income ones → wealthier families cluster in good schools districts → segregation
+        \end{itemize}
+\end{itemize}
+      
+\end{frame}
+
+%========================================================================= 
+\begin{frame}{What do we know?}
+\begin{itemize}
+      \item \textbf{Strict ties between proximity and school attendance (close enrollment) inflates inequality}
+\end{itemize}
+
+\begin{itemize}
+    \item \textbf{Alternative school choice programs: loosening these spatial ties can help}
+    \begin{itemize}
+          \item \textbf{Open enrollment:} Re-assigning seats in a charter school or open‑enrollment flatten but do not abolish premiums: Minnesota inter‑district enrollment program (Reback 2005); Chicago charter school quota relaxation (Bonilla‑Mejía 2020)
+          \item \textbf{Redistricting} (changing school enrollment boundaries): redrawing school attendance boundaries changes market behavior and potentially desegregate schools (Simko 2024)
+        \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item \textbf{Heterogeneous effects across different population}
+    \begin{itemize}
+          \item Citywide open-enrollment lottery model predicts middle‑income winners; poorest & richest households squeezed (Avery \& Pathak 2021)
+          \item Empirics confirm heterogeneity by income tier and level of education provided by the school (Bi \& Zhang 2016; Huang 2020; Peng 2021)
+        \end{itemize}
+\end{itemize}
+      
+\end{frame}
+
+%============================
+\begin{frame}{Gaps in the current literature}
+\begin{itemize}
+  \item \textbf{Recap of a typical urban school system and their enrollment schemes}
+    \begin{itemize}
+      \item \textbf{Public schools:} close boundaries
+      \item \textbf{Charter schools:} often open boundaries but has a preferred attendance zone; can be selective
+      \item \textbf{Magnet schools:} open enrollment, selective
+      \item \textbf{Privately owned schools:} often no boundaries, but distance is still a constraint
+    \end{itemize}
+  \item Most studies non‑proximity‑based enrollment schemes focus on open enrollment, like charter school quota changes/new schools, but \textbf{not changes in school district boundaries}
+  \item Few studies trace \textbf{inter‑temporal} redistribution beyond immediate policy window
+  \item Existing designs rarely control \textbf{both} time‑variant and space‑variant confounders
+\end{itemize}
+\end{frame}
+
+%========================================================================= 
+\section{Research Question}
+
+
+\begin{frame}{Research Question}
+ How do school‑choice reforms that decouple residence from school assignment redistribute housing prices within cities? Specifically,
+\begin{itemize}
+ 
+      \item \textbf{Will the redraw of school attendance boundaries equalize price differences between school districts of different quality?}
+      \item How does it influence the extent to which quality of education is capitalized into housing prices?
+      \item What’s the effect heterogeneity for households of different income levels, and for school districts providing different levels of education?
+\end{itemize}
+\end{frame}
+
+%========================================================================= 
+\section{Data \& Variables}
+
+\begin{frame}{Data Sources}
+\begin{itemize}
+  \item \textbf{Housing market:} \href{https://datacatalog.cookcountyil.gov/Property-Taxation/Assessor-Archived-05-11-2022-Residential-Sales-Dat/5pge-nu6u/about_data}{Cook County residential database} - 580k public property sales transaction records  (price, date, property characteristics, latitude/longitude) since 2013
+  \item \textbf{School attendance boundaries:} school boundaries sourced from \href{https://data.cityofchicago.org/}{Chicago Data Portal}  (elementary, high, charter school “preferred zones”) since 2006
+  \item \textbf{School quality:} CPS assessment reports - standardized test scores; high‑school college‑acceptance rates (available at \href{https://www.cps.edu/about/district-data/metrics/assessment-reports/}{Chicago Public Schools website})
+  \item \textbf{Neighborhood context:} American Community Survey tract‑level tables (mobility, income, demographics)
+  \item \textbf{Base maps / spatial reference:} TIGER/Line shapefiles sourced from the \href{https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html}{US Census Bureau }
+\end{itemize}
+\end{frame}
+
+%===================
+\begin{frame}{Main Variables}
+\begin{itemize}
+  \item \textbf{Main outcome:} Property sale price
+  \item \textbf{Main independent variable of interest:} distance from property to attendance boundaries; school quality
+  \item \textbf{Controls:}
+    \begin{itemize}
+      \item Hedonic controls (inherent characteristics of a property): size, beds/baths, age…
+      \item Other neighborhood fixed effects
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+%===================
+\section{Method}
+
+\begin{frame}{Identification Strategy}
+\begin{itemize}
+  \item \textbf{Policy shocks of interest:} historic redraw of school attendance boundaries (school redistricting)
+  \item \textbf{Intuition:}
+    \begin{itemize}
+      \item Redistricting weakens the property‑location tie and sends signals to the public that school boundaries are unstable
+      \item At least for residential homes next to the attendance boundaries (which are the most sensitive to boundary changes) premiums near the old “good” school side should shrink
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+%============================
+\begin{frame}{Empirical design: Spatial Difference‑in‑Discontinuity}
+    \begin{itemize}
+      \item \textbf{\textit{Local randomization:}} although boundary determination may be strategic, in a relatively localized area, \textbf{the boundaries are as good as random}
+      \item Combines RD’s sharp spatial comparison with DiD’s before/after contrast
+      \item Estimates how the cross‑boundary price gap changes once the policy shock hits
+    \end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/image.png}
+    \caption{Illustration of Difference in Discontinuity design from Takahashi (2024)}
+    \label{fig:enter-label}
+\end{figure}
+    
+\end{frame}
+
+%============================
+\begin{frame}{A conceptual reduced-form model (two periods, single boundary pair, sharp design, parametric)}
+
+\begin{itemize}
+    \item For each given time period, we can estimate: 
+    $$ Y_{it} = \alpha_t + \beta_tD_i + \phi_tf(X_{it}-c) + \gamma_t D_i f(X_{it}-c) + \theta_tZ_{it} + \epsilon_{it}$$
+    Where $D_i$ is  an indicator of being on the ``good" district side, and $f(X_i-c)$ is a polynomial of $(X_{it}-c)$. $Z_{it}$ are property-level controls. 
+    \item Estimating the equation at different time periods gives us the estimator:  $\hat{\tau} = \hat{\beta_1} - \hat{\beta_0}$
+\end{itemize}
+
+\end{frame}
+
+%=================================
+\begin{frame}{Alternative: Monte Carlo Simulations}
+
+\textbf{Cross‑sectional alternative due to data scarcity before 2013: Monte Carlo Simulations of attendance boundaries}
+\begin{itemize}
+  \item How to construct counterfactuals when you have limited pre‑treatment data?
+  \item \textbf{Simulate alternative school boundaries and find the distribution of housing prices across the city under different simulations - provides infinite counterfactuals}
+  \item Redistricting simulation algorithms are widely studied
+\end{itemize}
+
+\end{frame}
+
+%========================================================================= 
+\section{Preliminary Results}
+
+\begin{frame}{Spatial co-location}
+
+\begin{columns}
+
+    \column{0.5\textwidth}
+    \includegraphics[width=\linewidth]{images/price.png}
+    \centering
+    \small Sale price per square feet by school districts in Chicago (2019)
+
+    \column{0.5\textwidth}
+    \includegraphics[width=\linewidth]{images/test-score.png}
+    \centering
+    \small Elementary school quality in Chicago measured by test score percentile (School Year 2019-2020)
+
+  \end{columns}
+
+
+\end{frame}
+
+%===================================
+\begin{frame}{School quality premium - simple OLS}
+\href{https://github.com/macs30200-s23/course-project-zixuanzzx01.git}{Full table}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\linewidth]{images/OLS.png}
+    \caption{Enter Caption}
+    \label{fig:enter-label}
+\end{figure}
+\end{frame}
+
+%===================================
+\begin{frame}{Boundary changes: 2014 - 2019}
+School districts that experienced \textbf{significant boundary changes.} “Significant” is defined by scoring below 0.9 using the Jaccard method. 
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/boundary.png}
+    \caption{Caption}
+    \label{fig:enter-label}
+\end{figure}
+    
+\end{frame}
+
+%========================================================================= 
+\section{Discussion}
+
+\begin{frame}{Discussion and Next Steps}
+\begin{itemize}
+  \item \textbf{Challenges}
+    \begin{itemize}
+      \item Data issues/lack of housing data from 2013 and prior
+      \item Sample size: running spatial RD would dramatically shrink sample size as we are only interested in properties around the boundaries
+      \item Generalization of results: this study design only estimates local treatment effects
+    \end{itemize}
+  \item \textbf{Timeline}
+    \begin{itemize}
+      \item \textbf{May 2025:} simulate alternatives for school attendance boundaries (using knowledge from large‑scale computing)
+      \item \textbf{Jun-Aug 2025:} more data collection \& literature review; run preliminary cross‑section RD model; finalize proposal \& apply for external funding
+      \item \textbf{Sep-Nov 2025:} full model; thesis drafting
+      \item \textbf{Dec 2025 and on:} review and editing
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+%========================================
+\begin{frame}{Costs \& Training}
+\begin{itemize}
+    \item \textbf{Costs}: public data is free. More comprehensive data on housing transaction are usually private owned and very expensive.
+  \item \textbf{Training}: courses in algorithm, spatial data analysis, and housing policy
+\end{itemize}
+    
+\end{frame}
+
+%========================================
+\begin{frame}{Github}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/qrcode.png}
+    \label{fig:enter-label}
+\end{figure}
+    
+\end{frame}
+
+%========================================================================= 
+\section*{Thank You}
+
+{\setbeamertemplate{frame footer}{}}
+\begin{frame}[standout]
+Questions
+\end{frame}
+
+\end{document}

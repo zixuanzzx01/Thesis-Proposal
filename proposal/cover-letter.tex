@@ -1,0 +1,69 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{unicode-math}
+\usepackage{tgtermes}
+\usepackage{float}
+\usepackage{setspace}
+
+\usepackage[notes,backend=biber]{biblatex-chicago}
+\bibliography{proposal/proposal-new}
+\AtEveryBibitem{\clearfield{note}}
+
+\doublespacing
+
+% Title and author information
+\title{Cover Letter}
+\author{Zixuan Zhou\\
+\href{zixuanzhou@uchicago.edu}{zixuanzhou@uchicago.edu}}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+Dear Reviewers,
+Thank you for your thoughtful and constructive feedback on my proposal. I have carefully considered all comments and made substantial revisions to address the major concerns raised. Below, I outline the key changes implemented:
+
+\section{Enhanced Clarity and Structure}
+
+\textbf{Research Questions and Methods Preview: }I added a clear methods preview in the introduction, as per your suggestions. This addresses the concern that readers had no idea what methods would be employed until later sections. I also paraphrased parts of my research question that may seem vague and too generalized.
+
+\textbf{Key Concept Definitions: }I added a detailed footnote defining \textit{"school quality premium"}, which is a key concept of my research. I also added additional  footnotes clarifying the meaning of `\textit{`charter schools''} and \textit{``magnet school lotteries'}. These school types are different from public schools and their enrollment schemes are less spatially constrained - different from public schools which are sampled into this study. Clarifying their concept is important for readers to form a general understanding of the existing school systems and their enrollment policies. 
+
+\textbf{Additional Methods Explanations: }I added plain-language explanations before technical content to explain the intuition behind Spatial Regression Discontinuity and MCMC for better readability. 
+
+\section{Strengthened Methodological Framework}
+\textbf{Fixed Effects Specification: }I addressed the serious methodological concern by proposing a two-way fixed effects model, with the complete specification including property and year fixed effects to control for unobservable factors.
+
+\textbf{Clarifying Possible Aggregation Methods: }I replaced the placeholder aggregation section with concrete methodology, providing a specific approach rather than leaving this critical component undeveloped.
+
+\textbf{Enhanced Framework for Monte Carlo Simulation with Markov Chain:} I provided much more detail on the simulation methodology for school boundaries, including the specific MCMC  algorithm steps used for redistricting, available packages such as ``GerryChain'', and spatial constraints. This aims to address concerns about the vague simulation framework.
+
+
+\section{Strengthened Empirical Foundation}
+\textbf{Preliminary MCMC Results: }I added \textbf{Section 3.3} showing actual trial runs of the MCMC algorithm with visual results (Figure 7), demonstrating feasibility and providing concrete examples of alternative boundary configurations.
+
+\textbf{Enhanced Data Integration Discussion: }I added more specific details about data merging processes, including computing "shortest linear distance'' between each property and its school attendance boundary for spatial RDD preparation.
+
+\textbf{Enhanced Visualizations:} I improved figure captions and table notes with more descriptive text and added detailed notes to tables explaining control variables. I addressed my data availability issue in \textbf{Fig 3}, and clarified legends in \textbf{Fig 6}. I also reorganized \textbf{Table 1 } to only show our main variable on interest. 
+
+\textbf{Training Specificity: }While maintaining the overall timeline structure, I added more specific details about technical training requirements and course planning, providing justifications to why certain courses are necessary. 
+
+
+I acknowledge that some deeper methodological challenges, particularly around robustness checks and validation strategies for simulations, require further development during implementation. However, I believe these changes address some of the core concerns while maintaining the innovative aspects that made the original proposal compelling.
+
+Thank you again for your valuable feedback, which has substantially improved this work.
+
+
+Sincerely,
+
+Zixuan Zhou
+
+
+
+\end{document}

@@ -1,0 +1,143 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+
+
+% Title and author information
+\title{Data and Methods}
+\author{Zixuan Zhou\\
+\href{zixuanzhou@uchicago.edu}{zixuanzhou@uchicago.edu}}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+Reviewing relevant literature and housing policies in the US, I now wish to focus on how different school choice programs, or efforts to redistribute education resources such as redrawing school attendance boundaries, narrow the gaps in housing prices between ``good'' and ``bad'' school districts (in Chicago) across time. Building upon the last assignment, I provide an updated data and method section for future reference. 
+
+\section{Data}
+\subsection{Data Sources}
+
+\subsubsection*{\textbf{Housing Market Data}}
+In the past, researchers used to rely on the largest free housing market dataset, ZTRAX, for sales data and property characteristics. However, this database was shut down in 2023, making direct access to Zillow databases extremely difficult. Although many unofficial APIs offer data access, they often only include listing prices and do not contain information for actual transaction (sales) data. Such datasets are also limited in terms of the number of entries that can be returned. For better data quality, this study will use Cook County's public \href{https://datacatalog.cookcountyil.gov/Property-Taxation/Assessor-Archived-05-11-2022-Residential-Sales-Dat/5pge-nu6u/about_data}{residential sales database} as a primary source for housing market data. The database has over 580,000 entries that provide information on property sale date, characteristics, exact location, and prices. This allows us to determine the precise location of homes, and see how home values change across time. Necessary variables may include: 
+\begin{itemize}
+    \item Housing prices at the property level;
+    \item Property characteristics (square footage, number of bedrooms/bathrooms, age of property, neighborhood, and others included in the hedonic housing price model);
+    \item Transaction dates;
+    \item Precise geographic location (latitude and longitude)
+\end{itemize}
+This database can be downloaded directly or requested through API free of charge. 
+
+\subsubsection*{School Attendance Boundaries and School Locations}
+The \href{https://data.cityofchicago.org/}{Chicago Data Portal} provides comprehensive, historic geographic databases on Chicago public school attendance boundaries, including elementary schools and high schools. An example for school year 21-22 (elementary school attendance boundaries) can be found \href{https://data.cityofchicago.org/Education/Chicago-Public-Schools-Elementary-School-Attendanc/a3xm-ett9/about_data}{here}. The Chicago Data Portal also provides preferred attendance boundaries for ``experimental'' education, such as charter schools. Longitudinal information on school location with each school denoted by a unique identifier is also available.  Comparing the maps of different school years will allow us to see how attendance boundaries change across time, and charter school databases will provide additional information on the ``outside options" of education for existing school districts. Necessary variables may include: 
+\begin{itemize}
+    \item School attendance boundaries
+    \item  School locations
+\end{itemize}
+
+\subsubsection*{School Quality}
+School quality can be hard to define and operationalize. Existing literature usually resort to test scores, or college acceptance rate (for high schools) for measuring school quality. Although there might be caveats, this study will continue using these variables as a proxy for school quality. Test scores for Chicago public schools are publicly available through the \href{https://www.cps.edu/about/district-data/metrics/assessment-reports/}{Chicago Public Schools website}. These databases contain unique school identifiers which can be used to merge school location with school-level academic performance data.  Necessary variables may include: 
+\begin{itemize}
+    \item Standardized test scores
+    \item College acceptance rate (for high schools)
+\end{itemize}
+
+
+\subsubsection*{Neighborhood Information}
+Neighborhood information will also be included for 1) incorporating more control variables in the housing price model and 2) analyzing neighborhood heterogeneity. My primary data source will be American Community Survey (ACS), which contains tract-level census information. Tract-level census data will be matched to school attendance boundaries for further analysis. Besides the ACS, IPUMS might also be a good source for microdata. Necessary variables may include:
+\begin{itemize}
+    \item Mobility (inflow/outflow migration)
+    \item Income levels
+    \item Demographic composition (number of residents and their gender, age, ethnicity)
+\end{itemize}
+
+
+\subsubsection*{Additional Spatial Data}
+Spatial data such as Chicago city maps is readily available through \href{https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html}{US Census}, where TIGER/Line Shapefiles are directly downloadable. 
+
+\subsection{Data Organization}
+These datasets must be combined to generate meaningful analysis. I will likely follow the following steps to organize my own dataset for analysis:
+\begin{itemize}
+    \item I will begin by matching property data with its designated school attendance boundaries. 
+    \item Then, I will match the designated public schools to each property. If the property falls within the preferred enrollment boundaries for a charter school, this information will also be included. 
+    \item I will also match property data to its census tract, so demographic information and neighborhood characteristics can be included. 
+    \item Finally, I will then compute the shortest distance between each property and its school attendance boundary. This can be done directly through GeoPands' ``distance'' function. In this research, I will only use data of properties located within a certain distance of the boundaries. 
+\end{itemize}
+
+
+\section{Method}
+Studies have shown that school attendance boundaries often lead to spatial sorting, which often lead to widened inequality between neighborhoods. Many school choice programs or policy reforms are designed to provide equal opportunities to better education resources, but the extent of their effect in reducing housing price gaps between a ``good'' and a ``bad'' school district is largely unknown. For convenience, we call the ``good'' district A and the ``bad'' school district B. 
+
+Among these practices, two particular ways to promote equal access to good education resources are of interest to this project: the redrawing of school attendance boundaries (school redistricting) and introducing charter schools. Intuitively, both practices can reduce housing price gaps. The frequent redraw of school attendance boundaries will likely weaken the connection between property location and its designated public school, making residence less predicative of attainable education resources. At lease for properties close to the attendance boundaries in district A, this unpredictability will make them less desirable and thereby reduce the premium due to currently being in a good school district (as these properties are more likely to be reassigned to a different school district later). This will likely reduce the average price gaps between properties in A and B. 
+
+Introducing charter schools has a different mechanism. It may help reduce price gaps by offering outside options - suppose a new charter school which recruit students by open enrollment is established near both A and B. Now, students in district B has an alternative option besides their designated school to go to the new charter school with better quality. In this case, school district matters less and perhaps the distance to the charter school will more influential in determining housing prices. This will likely reduce gaps in housing prices due to simply being in different school districts. 
+
+We cannot be sure exactly how such practices will influence housing prices. However, if we view both practices as random shocks aiming to redistribute education resources, correct over-pricing of homes in ``good'' school districts, and promote affordable housing, we will be able to estimate their effect using longitudinal data. 
+
+\subsection{Spatial Difference-in-Discontinuity}
+Among existing literature, both RDD and DiD are common in determining the impact of such shocks on housing prices. However, both methods have limitations: when it comes to dealing with spatial data, DiD can often fail to account for the spatial characteristics of housing (regions are indicated simply by dummy variables, without accounting for more nuanced aspects such as distance to major roads or to good schools). Spatial RDD accounts for the geographic difference, but fails to account for the temporal changes of neighborhoods from different sides of the spatial boundaries. Therefore, a more robust and increasingly common approach is to use Difference in Discontinuity, which combines the advantages of both RDD and DiD when dealing with spatially relevant variables.
+
+The idea of Difference in Discontinuity is using longitudinal data to measure changes across time in the difference of sudden data jumps. A good reference would be \href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4686891\#:~:text=The\%20difference\%2Din\%2Ddiscontinuities\%20design\%20(shortly\%2C\%20diff\%2D,confounding\%20treatments\%20at\%20the\%20discontinuity}{Takahashi’s} (2024) paper which formalizes the design (although the graph appears a little confusing as to the definition of treatment and control). In the conventional RD design, which only concerns one time period, the Effect of V will simply be the treatment effect (as is shown graph B). However, with Difference in Discontinuity, we will be able to observe the \textbf{“gap” in different time periods.} Thus, under the assumption that without treatment, the “gap” will stay the same for t=0 and t=1, the difference between “gap” at t=1 and “gap” at t=0 will just be our treatment effect.
+
+In this graph from Takahashi (2024), our treatment effect would just be the \textbf{Effect of D}.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/image.png}
+    \caption{Difference in Discontinuity design from Takahashi(2024)}
+    \label{fig:enter-label}
+\end{figure}
+
+In our case, the approach will be possible because we have longitudinal data on both housing price and school district changes. The precise housing location in our dataset will also allow us to focus on properties located within only a selected bandwidth around the boundaries. I would like to mention that the design is hardly new, and many researchers have implemented such a method. A question at this point will be the exact model specification - this involves selecting control variables ex-ante,  and incorporating variables for heterogeneity. An oversimplification for the linear estimation can be written as follows (subject to change):
+
+\begin{equation}
+    Y_{it} = \beta_0 + \beta_1 I(X_i \geq c) + \beta_2 T_i + \gamma I(X_i \geq c) \cdot T_i + Controls_{it} + \epsilon_{it}
+\end{equation}
+
+Where $\gamma$ is just our Difference in Discontinuity estimator. 
+
+\subsection{Simulation: Redrawing Attendance Boundaries}
+A second step in the research design is to simulate how changing school boundaries may influence housing prices using Monte Carlo simulations. This is inspired by Simko's (2024)  \href{https://www.nature.com/articles/s41598-024-71578-x}{recent paper} on how redrawing district boundaries can effectively reduce school segregation, in which he employed a similar method using the R package ``redist'' to simulate attendance boundary changes. Redrawing boundaries and run simulations will allow us to see which boundary drawing methods can effectively reduce over-pricing, thereby providing affordable housing and education. 
+
+\section{Evaluation}
+There are several concerns to the project's data and method. To begin with, although this particular report largely focus on data from Chicago, it is not clear as to whether Chicago is a good field for conducting such analysis. Chicago schools operate mostly under open enrollment and most attendance boundaries are not strict, which makes it difficult to assess whether housing price gaps is really due to school district differences. 
+
+Secondly, although the current available residential property sales data is abundant, there is still a concern that after selecting the subsample we need (keeping only those within certain distances to the attendance boundaries), the sample size will be large enough to generate meaningful results. 
+
+Finally, although simulating boundary redraws seems promising, it is not clear as to how this approach can be better integrated in to this study as a whole. Additionally, running such simulations requires the design of certain rules to generate meaningful results. This method definitely needs more careful design. 
+
+\section{Proof of Concept}
+
+In this section, I will present some of my datasets as they are crucial for this study. (For proof of concept for methods, refer to the Method section). 
+
+Below are examples of data I will be using for determining school attendance boundaries in a particular school year. These data provide exact geographic shapes of each school district, which will be combined with data on property sales to locate homes on the attendance boundaries.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/2.png}
+    \caption{Chicago Public Schools - Elementary Attendance Boundaries SY2122}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/3.png}
+    \caption{Chicago Public Schools - Elementary Attendance Boundaries SY2122 with variable names}
+    \label{fig:enter-label}
+\end{figure}
+
+\newpage
+This table shows housing price data. These include exact property location, property characteristics, sale prices, home type, and more. They will be matched to school districts and their latitudes and longitudes will be used for computing distance between these properties to school attendance boundaries. 
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/4.png}
+    \caption{Residential Sales Data}
+    \label{fig:enter-label}
+\end{figure}
+
+
+\end{document}

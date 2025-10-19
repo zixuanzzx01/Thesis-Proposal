@@ -1,0 +1,338 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{unicode-math}
+\usepackage{tgtermes}
+\usepackage{float}
+\usepackage{setspace}
+
+\usepackage[notes,backend=biber]{biblatex-chicago}
+\bibliography{proposal/proposal-new}
+\AtEveryBibitem{\clearfield{note}}
+
+\doublespacing
+
+% Title and author information
+\title{School Redistricting:  How Much More Do Parents Pay For Quality Education, and How Can They Pay Less?}
+\author{Zixuan Zhou\\
+\href{zixuanzhou@uchicago.edu}{zixuanzhou@uchicago.edu}}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{\textbf{Introduction}}
+School attendance boundaries have long served as the primary assignment scheme of public elementary (and in some places, secondary) education around the world. By assigning students to the school closest to their home, proximity‐based enrollment policies aim to ensure both (geographically) equal access and administrative simplicity. Yet these boundaries are neither immutable nor purely technical lines on a map. School boards and local authorities frequently redraw districts to rebalance education resources, desegregate, or tackle other issues such as overcrowding (Monarrez 2023). In Chicago, for instance, the 2018 decision by the Public Schools Board to phase out an existing elementary school in favor of a newly opened high school on the Near South Side left a “gap” community out of its traditional attendance area. This triggered public outcry and litigation over lost school access (Emmaneul 2018).
+
+Although boundary revisions can be an important tool for policymakers (and are indeed often used as policy instruments), fixed attendance zones often carry unintended social costs. Since good schools are limited and enrollment is exclusive to those residing within attendance boundaries, measurable differences in school quality often become capitalized into local housing markets in cities where parents places high value on children's education. In other words, proximity‐based assignments create a “school quality premium” \footnote{Like this study, my project also define ``school quality premium" as the difference in housing prices per unit between properties of  comparable hedonic characteristics (number of rooms, number of baths, whether the house if fully furnished, and other amenities) whose only major difference is their school district assignments. Housing is usually considered public goods. When parents want to ensure better education for their children, a common move is to purchase housing or rent houses within a desirable school district. Those properties are often more costly than comparable properties in other, non-desirable school districts. Therefore, by purchasing or renting school district housing, the parents are essentially paying extra cost for better education. Usually, the better the school quality, the higher the extra cost. This cost is often referred to as ``school premium''. They reflect parents' valuation of school quality. } that inflates home prices near top‐performing schools (Black 1999). Comparable effects have been documented in major Chinese cities such as Beijing, Hangzhou, and Chengdu (Huang 2020; Peng 2021; Tian 2022). 
+
+Under a static boundary regime, these housing premiums drive spatial sorting in the long run: as higher‐income families outbid lower‐income neighbors in the housing market, they tend to cluster in districts with better schools. This displaces lower-income households from certain neighborhoods and widens socioeconomic segregation. As a result, already disadvantaged households are barred from quality elementary public education. 
+
+Therefore, it is critical that we understand not only how school boundaries act as administrative tools for school enrollment, but also how they can essentially be instruments that reshape local housing markets and patterns of urban inequality. In this proposal, I will review empirical evidence on how school districting and school choice drive the capitalization of education. I ask how attendance boundary shifts alter the magnitude and distribution of school quality premiums , how they change the housing market, and how they shift patterns of inequality. I explored  whether, under alternative school districting schemes, premiums paid by parents would shrink or expand.  
+
+To address these questions, I will employ spatial Difference-in-Discontinuity analysis to estimate causal effects of boundary changes, combined with Monte Carlo simulations to model alternative redistricting scenarios. This research will provide policymakers with empirical evidence as well as computational tools to design school boundaries that reduce housing inequality while potentially improving educational access.
+
+
+\subsection*{\textsf{Literature Review}}
+
+Research on how school-choice reforms reshape urban inequality has generated two broad findings.\textbf{ }First, when access to a “good” public school is tightly associated with residence, housing markets often capitalize differences in school quality\textbf{ }(often exemplified through test scores): homes on the favored side of an school attendance boundary line has sizable premiums compared with those on the less favorable side. As a result of high home prices being tied to better school access, it becomes increasing difficult for lower-income families to attain quality education, which reinforces inequality. These results are backed by classic empirical studies on the capitalization effect of education, including Black’s (1999) study of Boston school districts, which finds that families paid roughly 2.5\% more on housing for every 5-point test-score increment. Similar effects emerge in China, where better school districts in Beijing, Hangzhou, and Chengdu generate housing price premiums for the advantaged side, which risked gentrifying lower-income households (Huang et al. 2020; Peng et al. 2021; Tian et al. 2022).
+
+Second, policies that ``loosen'' the residence–school link via mechanisms such as open enrollment (enrollment irrespective of residence locations), magnet schools and charter school lotteries \footnote{\textbf{Magnet Schools} are specialized public schools that focus on particular themes, subjects, or teaching methods - like STEM, performing arts, International Baccalaureate, or language immersion. They're designed to attract students from across a school district rather than just serving a neighborhood.  \textbf{Charter School} work similarly - they are public funded schools that operate independently from traditional school districts with more flexibility in curriculum and operations. When these schools are popular and have more applications than spots, they often use lotteries to randomly select students from the applicant pool.}, and school district boundary redraw - can serve to decrease some of those premiums and narrow price gaps between ``good'' and ``bad'' school districts, but the effects are not uniform. For instance, Reback's (2005) study on Minnesota’s inter-district open enrollment flattened price gaps, lifting values where schools had poorer quality while cutting premiums in districts with high-performing schools. Similarly, Chicago’s magnet-school reform, which increases admission odds for students in traditionally non-targeted residential zones, cuts price premiums by 4\% and 12\% respectively in 1997 and 2009, with the biggest effect witnessed in historically Black neighborhoods after racial quotas were relaxed (Bonilla-Mejía et al. 2020). These mixed capitalization patterns also hint that who benefits from such reforms largely depends on how the school seats are allocated - geographically and demographically. 
+
+Theory provides further support for this intuition behind effect heterogeneity. Avery and Pathak’s (2021) citywide lottery model predicts middle-income households benefit the most off school enrollment reforms as such,  while both the poorest and wealthiest are squeezed out of the market in equilibrium, anticipating the empirical heterogeneity seen above. Evidence from Beijing, Hangzhou, and Chicago also confirms heterogeneous responses by income tier, housing segment, and school level: low-price units gain the most value when elite school access expands, whereas high-end markets react sharply when exclusivity is curtailed (Bi \& Zhang 2016; Huang et al. 2020; Peng et al. 2021; Wen et al. 2017; Bonilla-Mejía et al. 2020).
+
+To explore the extent to which education is capitalized into housing prices under different school enrollment schemes, a wide variety of empirical methods has been exploited in past studies. Black (1999) popularized spatial regression-discontinuity (spatial RDD) by comparing homes a few yards apart yet split by a school attendance line. Where school boundaries were mutable or replaced by enrollment lotteries, researchers resorted to simple difference-in-differences (DiD) (Reback 2005), staggered DiD (Bonilla-Mejía et al. 2020), and DiD with matching (Huang et al. 2020) or quantile regression (Tian et al. 2022). Spatial regression models have also been explored, such as boundary fixed effects (Zheng et al. 2016). Others approach the problem through mixed-method, such as Bi \& Zhang (2016) who combined quantitative GIS mapping with qualitative interviews. Collectively, these quasi-experiments confirm the same story: tying enrollment to location inflates home prices; loosening the tie re-allocates - though not always equalizes - those gains.
+
+In recent years, an emerging branch of literature on school redistricting offered new insights on simulating counterfactuals of the current boundary regime. Simko (2024) employed Monte Carlo simulations on school district boundaries in New Jersey, showing redistricting could lead to an over 40\% reduction in existing segregation in the median New Jersey county. Guan et al. (2024) developed a ``Redistricting with Choices'' (RWC) model, which combines rezoning constraints with a machine‐learning-based school-choice simulator. Their RWC based Monte Carlo-style search indicate a potential reduction in socioeconomic segregation of 23\%. These studies provide sound frameworks for simulating counterfactuals and conducting policy searches when only limited observational data is available.  
+
+Despite rich cross-sectional evidence, several gaps remain. (1) Most studies take a short snapshot around the policy shock, while few trace the inter-temporal redistribution of housing prices that new school choice programs trigger. (2) Most existing studies tend to focus on fall back options of district-based enrollment (new schools, open enrollment), but not redistricting itself. (3) When estimating school quality premiums, traditional DiD or spatial RDD controls either time-variant factors or space-variant ones well, but seldom both. This produces bias in estimates. (4) Finally, almost no study employing computational methods to simulate alternative boundaries links school redistricting to housing market response. 
+
+
+\subsection*{\textsf{Research Question}}
+This study aims to understand how school redistricting alter the magnitude and distribution of school quality premiums (measured by housing prices), and how they shift patterns of inequality. The study also aims to conduct a policy search on school boundary designs that reduce premiums paid by parents when they wish to provide their children with better education. steps into the research gap by proposing the following research questions.
+
+\begin{itemize}
+    \item \textbf{Premiums:} How much is the premium parents have to pay in terms of housing prices for better public education? 
+    \item \textbf{Impact of school redistricting:} How does school redistricting affects these premiums in the long run? What's the effect heterogeneity across differently structured neighborhoods?
+    \item \textbf{Counterfactual Scenarios: }Theoretically, how will different school redistricting schemes redistribute housing prices and change these premiums?
+\end{itemize}
+
+\subsection*{\textsf{Hypothesis}}
+Based on these research questions, this study also proposes the following hypothesis to ground our research. 
+
+\begin{itemize}
+    \item \textbf{Positive premium.} Households of similar hedonic characteristics on the more favorable school district side are more expensive.
+    \item \textbf{Redistricting reduces premiums in the long run.} Redistricting is a signal of unstable school assignment, which discourages households from seeking after properties in good school districts as school assignments are subject to change.
+    \item \textbf{Effect heterogeneity.} Redistricting will likely have a greater impact on households at school attendance boundaries. Properties of different hedonic characteristics will be affected differently. 
+    \item \textbf{Non-optimizing boundaries.} The existing school attendance boundaries is not optimized in terms of minimizing possible education premiums. 
+\end{itemize}
+
+
+\section{Data and Method}
+\subsection{Data}
+
+\subsubsection*{\textsf{Housing Market Data}}
+In the past, researchers used to rely on the largest free housing market dataset, ZTRAX, for sales data and property characteristics. However, this database was shut down in 2023, making direct access to Zillow databases extremely difficult. Although many unofficial APIs offer data access, they often only include listing prices and do not contain information for actual transaction (sales) data. Such datasets are also limited in terms of the number of entries that can be returned. For better data quality, this study will use Cook County's public \href{https://datacatalog.cookcountyil.gov/Property-Taxation/Assessor-Archived-05-11-2022-Residential-Sales-Dat/5pge-nu6u/about_data}{residential sales database} (2022) as a primary source for housing market data. The database has over 580,000 entries that provide information on property sale date, characteristics, exact location, and prices. This allows us to determine the precise location of homes, and see how home values change across time. Necessary variables may include: 
+\begin{itemize}
+    \item Housing prices at the property level;
+    \item Property characteristics (square footage, number of bedrooms/bathrooms, age of property, neighborhood, and others included in the hedonic housing price model);
+    \item Transaction dates;
+    \item Precise geographic location (latitude and longitude)
+\end{itemize}
+This database can be downloaded directly or requested through API free of charge. 
+
+
+\subsubsection*{\textbf{\textsf{School Attendance Boundaries and School Locations}}}
+The \href{https://data.cityofchicago.org/}{Chicago Data Portal} provides comprehensive, historic geographic databases on Chicago public school attendance boundaries, including elementary schools and high schools. An example for school year 21-22 (elementary school attendance boundaries) can be found \href{https://data.cityofchicago.org/Education/Chicago-Public-Schools-Elementary-School-Attendanc/a3xm-ett9/about_data}{here} (Chicago Data Portal 2022). The Chicago Data Portal also provides preferred attendance boundaries for ``experimental'' education, such as charter schools. Longitudinal information on school location with each school denoted by a unique identifier is also available.  Comparing the maps of different school years will allow us to see how attendance boundaries change across time, and charter school databases will provide additional information on the ``outside options" of education for existing school districts. Necessary variables may include: 
+\begin{itemize}
+    \item School attendance boundaries
+    \item  School locations
+\end{itemize}
+An additional source of school boundary information can be found through the National Center for Education Statistics' \href{https://nces.ed.gov/programs/edge/sabs}{School Attendance Boundary Survey} (2016), as this study will likely expand its scope to beyond Chicago.
+
+\subsubsection*{\textsf{School Quality}}
+School quality can be difficult to define and operationalize. Existing literature usually resort to test scores, or college acceptance rate (for high schools) for measuring school quality. Although there might be caveats, this study will continue using these variables as a proxy for school quality. Test scores for Chicago public schools are publicly available through the \href{https://www.cps.edu/about/district-data/metrics/assessment-reports/}{Chicago Public Schools website} (Chicago Public School 2019). These databases contain unique school identifiers which can be used to merge school location with school-level academic performance data.  Necessary variables may include: 
+\begin{itemize}
+    \item Standardized test scores
+    \item College acceptance rate (for high schools)
+\end{itemize}
+
+
+\subsubsection*{\textsf{Neighborhood Context}}
+Neighborhood information will also be included for 1) incorporating more control variables in the housing price model and 2) analyzing neighborhood heterogeneity. My primary data source will be American Community Survey (ACS), which contains tract-level census information. Tract-level census data will be matched to school attendance boundaries for further analysis. Besides the ACS, IPUMS might also be a good source for microdata. Necessary variables may include:
+\begin{itemize}
+    \item Mobility (inflow/outflow migration)
+    \item Income levels
+    \item Demographic composition (number of residents and their gender, age, ethnicity)
+\end{itemize}
+
+\subsubsection*{\textsf{Base Maps and Spatial Reference}}
+Spatial data such as Chicago city maps is readily available through \href{https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html}{US Census} (2025), where TIGER/Line Shapefiles are directly downloadable. 
+
+
+\subsection{Sample Construction}
+These datasets must be combined to generate meaningful analysis. I will likely follow the following steps to organize my own dataset for analysis:
+\begin{itemize}
+    \item Match property data with its designated school attendance boundaries. 
+    \item Match the designated public schools to each property. If the property falls within the preferred enrollment boundaries for a charter school, this information will also be included. 
+    \item Match property data to its census tract, so demographic information and neighborhood characteristics can be included. 
+    \item Compute the shortest linear distance between each property and its school attendance boundary as a preparation for performing Spatial RDD. 
+\end{itemize}
+
+\subsection{Method}
+This study employs the following methods. First, it will employ a base Regression Discontinuity model to reveal whether price premiums exist, and to what extent. Spatial Regression Discontinuity (Spatial RDD) compares housing prices for similar properties separated only by school attendance boundaries, treating the boundary as a quasi-random assignment mechanism. Then, the study will employ a spatial Regression-in-Discontinuity to provide estimates for changes in housing price premium (driven by being in favorable school districts) after school redistricting. Difference-in-Discontinuity extends the logic of RDD by comparing price gaps before and after boundary changes, isolating the causal effect of redistricting. Finally, it utilizes boundary Monte Carlo simulation algorithms to generates thousands of alternative boundary configurations under specified constraints, allowing us to identify optimal designs that minimize housing premiums.
+
+\subsubsection*{\textsf{Spatial Regression-in-Discontinuity}}
+To estimate how school redistricting influences changes in school district-driven housing premiums, this study employs a pooled spatial Difference-in-Discontinuity (Diff-in-Disc) method as its main identification strategy. 
+
+Our policy shock of interest is redraws of school attendance boundaries (school redistricting) across time. The core idea is that redrawing school attendance boundaries (school redistricting) introduces uncertainty about which public school a property will be assigned to over time. This weakens the direct link between a home's location and the educational resources it can access.
+
+Consequently, properties situated near the attendance boundaries of highly-regarded school districts may become less attractive. This is because they face a higher probability of being reassigned to a different, potentially less desirable, school district in the future. This increased unpredictability is expected to diminish the price premium these homes currently command due to their favorable school district assignment. Ultimately, this process is likely to narrow the average price differences (housing premiums) observed between properties in ``good'' and ``bad'' school districts, particularly for homes near the revised boundaries.
+
+A justification for using spatial RD-like design is that, although attendance boundaries might be strategically determined by local authorities, in a relatively localized area, the boundaries are as good as random. This establishes the assumptions for a spatial RD-like design. 
+
+Since we want to estimate how boundary redraws change premiums, a mere cross-sectional design is not sufficient, as sampled properties on different side of the school district boundary likely already have price differences even before the change hits. Therefore, a more reasonable design should also incorporate time-variant factors. This makes Regression-in-Discontinuity a more desirable design. A good reference would be Takahashi’s (2024) paper which formalizes the design. In the conventional RD design, which only concerns one time period, the Effect of V will simply be the treatment effect (as is shown Fig 1, graph B). However, Difference in Discontinuity allows us to observe the ``gap” in different time periods. Thus, under the assumption that without treatment, the “gap” will stay the same for $T_i=0$ and $T_i=1$ (before and after the treatment), the difference between ``gap” at $T_i=1$ and ``gap” at $T_i=0$ will just be our effect of interest. 
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/image.png}
+    \caption{Difference in Discontinuity Design from Takahashi (2024)}
+    \label{fig:enter-label}
+\end{figure}
+
+For an illustrative, toy design, we may estimate the following conceptual reduced-form model (two periods, single boundary pair, sharp design, parametric) to obtain our estimate. 
+
+For each given period, we estimate \footnote{This equation does not really incorporate time-variant variables, such as a time fixed effect. This is a little different than the standard Diff-in-Disc design. Since in our design, it is boundary itself that changes, properties sampled into the model will likely not be the same across time. Although we could assert that the changes would be minor and would not overly bias the result, it should be noted that this is only a toy model and the function needs further specification.}: 
+
+$$ Y_{it} = \alpha_t + \beta_tD_i + \phi_tf(X_{it}-c) + \gamma_t D_i f(X_{it}-c) + \theta_tZ_{it} + \epsilon_{it}$$
+
+Where $D_i$ is  an indicator of being on the ``good" district side, and $f(X_i-c)$ is a polynomial of $(X_{it}-c)$. $Z_{it}$ are property-level controls. These include neighborhood characteristics hedonic traits (number of rooms, number of baths, age of property, garage, lot size and so on). Estimating the equation at different time periods ($T_i = t$) gives us the estimator:  $\hat{\tau} = \hat{\beta_1} - \hat{\beta_0}$. 
+
+Ideally, we should also include year, property, and other fixed effects and estimate:
+
+$$ Y_{it} = \alpha_t + \beta_tD_i + \phi_tf(X_{it}-c) + \gamma_t D_i f(X_{it}-c) + \theta_tZ_{it} + \mu_{i} + \gamma_{t} + \epsilon_{it}$$.
+
+Where $\mu_i$ and $\gamma_t$ are property and year fixed effects. This two-way fixed effects approach will allow us to effectively control for unobservable factors that are property or year specific and should be employed if the same property is tracked in different years. 
+
+\subsubsection*{\textsf{Aggregation}}
+Estimating a single boundary-pair is standard, but this study aims to estimate multiple boundary pairs at the same time, so aggregation should be carefully designed. 
+
+For the preliminary cross-sectional estimate, one way to aggregate results for a cross-sectional case would be to run an additional regression on how \textit{school quality differences} (measured by test scores) affect \textit{price premiums} (the estimates gathered from repeated estimation of single boundary pairs). Results from Spatial Difference-in-Discontinuity may require additional methods to obtain an aggregated effect mean. One possible way to aggregate results is by weighting the boundary-pair effects according to difference in school quality. 
+
+
+\subsubsection*{\textsf{Spatial Markov Chain Monte Carlo (MCMC) Simulations of Alternative Attendance Boundaries}}
+A second step in the research design is to simulate how changing school boundaries may influence housing price premiums using Monte Carlo simulations. This study will begin by simulating alternative school attendance boundaries in Chicago using Monte Carlo simulations, building upon methods detailed by Simko (2024), Monarrez (2023), Gillani et al. (2023) and Guan et al. (2024). 
+
+When creating alternative school assignments, a simplified approach is to simulate \textit{school assignment} on \textit{census tracts}. However, simple random assignment like bootstrapping will not be effective in this case because in reality, schools are rarely randomly assigned to residents across space. (Likewise, people who live far from a given school would be less likely to attend it). Therefore, more often, schools districts follow geographic constraints and would more likely cover the immediate areas surrounding the school. 
+
+Creating alternative school district assignment must meet these spatial constraints and approximate situations in reality. To achieve this, one readily available algorithm is simulating alternative school district assignments on cencus tracts using Markov Chain Monte Carlo (MCMC) simulations. This algorithm can be initiated through python's \href{https://gerrychain.readthedocs.io/en/latest/}{GerryChain} package. This particular algorithm follows the following steps to create an alternative school assignment scheme for census tracts:
+
+\begin{itemize}
+    \item First, the algorithm builds network graph indicating adjacent geographic districts based on census tract boundaries.
+    \item Then, given an original partition scheme, the algorithm randomly selects two adjacent existing districts and combines them into a new district.
+    \item After combining the selected districts, the algorithm re-partitions them using a random spanning tree and edge removal to split them according to specified constraints. Constraints often include population balance and geographic contiguity.
+    \item Each step will perform the join-and-random-partition. The step will repeat multiple times to create a new valid district configuration
+\end{itemize}
+
+Using MCMC, it would be possible to simulate alternative school district assignments (school boundaries) that comply with reality. 
+
+The study will simulate boundaries based on the following set of constraints:
+
+\begin{itemize}
+    \item Each school should only have one attendance boundary, and attendance zone determined by said boundary must enclose the school.
+    \item The school attendance zones must be mutually exclusive and exhaustive of Chicago areas covered by the existing attendance zones. 
+\end{itemize}
+
+Additionally, other parameters such as average areas of the school attendance zones, or the farthest distance between attendance boundary and schools, will be used to simulate different boundary regimes. After boundaries are simulated, the study will use machine learning models to predict housing prices and evaluate housing premiums near the school attendance boundaries \footnote{The exact model used to predict home prices is yet to be developed. Some useful models include property valuation models released by the Cook County Assesor's Office. The robustness of this model is not guaranteed, but it was built on existing residential sales data which will be used for this study. This ensures data consistency to some extent.}.
+
+As a proof of concept, the following graph from Monarrez (2023) provides an idea of what simulation results could look like. In Monarres (2023)'s paper, school attendance boundary under principle of minimum distance to school is simulated as a counterfactual to the actual boundary (Fig 2, Panel B). It can be shown that under the simulate boundary regime, segregation is different compared with the real case. 
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/sim_bound.png}
+    \caption{Proof of concept of how counterfactual cases are simulated and their insights.}
+    \label{fig:enter-label}
+\end{figure}
+
+Our study will produce results presented in similar forms. Since this study will simulate a large number of counterfactual cases, it will also generate a distribution of housing price premiums under different assignment schemes. We may compare the actual case with the simulated distribution and understand to what extent the current school assignment scheme can be improved.
+
+
+\section{Preliminary Results}
+\subsection{School Quality - High Housing Prices Co-location}
+
+In my initial exploratory analysis, I generated the following visualizations using Chicago Public School (CPS) attendance boundary data (school year 2019-2020), housing sale price obtained from the Cook County's Residential Sales database, and average school exam performances provided by the CPS. These graphs and tables examines the distribution of school quality and housing prices across Chicago, and provides insights on how they may be potentially correlated. 
+
+\begin{figure}[h!]
+    \centering
+    \begin{minipage}{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/test-score.png}
+        \caption{Elementary School Quality Distribution in Chicago, 2019. Due to data loss issues, some of the elementary school's test data is not available for that school year. The author will collect missing data and strive to offer comparable maps.}
+        \label{fig:school-quality}
+    \end{minipage}\hfill % \hfill provides spacing between the minipages
+    \begin{minipage}{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/price.png} % Adjusted width to fit within the minipage
+        \caption{Average Sale Price Per Square Feet by School District in Chicago, 2019}
+        \label{fig:avg-price}
+    \end{minipage}
+\end{figure}
+
+\textbf{Fig 3} and \textbf{Fig 4} shows the distribution of elementary school (K-8) quality (measured by test score percentile) and average home price per square foot across Chicago. The tracts in these maps represent school attendance district for a given elementary school. A rough comparison suggests that while high school quality and high home prices tend to cluster in overlapping neighborhoods, school quality appears to have a greater spatial variation - ``good" and ``bad" school districts can exist right alongside each other, as evidenced by districts South West and South to the city. Even in traditionally recognized good residential zones for quality education, such as areas in the City North, there exists schools whose students perform below city average. Expensive homes, however, exist in tighter clusters. The highest priced homes are located at cluster centers, and price levels gradually decrease from the center to peripheral areas. 
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.65\linewidth]{images/correlation.png}
+    \caption{Log Average Sale Price Per Square Foot by School Quality in Chicago (2019). Titles of  subplots represents the number of stories of the property.}
+    \label{fig:enter-label}
+\end{figure}
+
+Comparing the two figures allows us to see the co-occurrence between high school quality and high housing prices, which is intuitive as expensive housing is often located at desirable neighborhoods with abundant public infrastructure. The positive correlation is also supported by \textbf{Fig 5}, in which I examined the correlation between school quality and log average sale price per square foot. 
+
+To obtain a rough estimate of how much more properties in good school districts is worth compared with those in poor ones, I subset the data to only include properties in districts assigned to the best schools (exam performance of the elementary school being in the top 25\% tier) and the poorest schools (exam performance being in the bottom 25\% tier). Then, I generated a binary variable indicating whether the property is located within a good school district and estimated simple linear models as shown in \textbf{Table 1}. The covariates on property characteristics are selected based on the hedonic price model of housing. As shown in \textbf{Table 1}, compared with being in a bad school district, housing prices are significantly higher, holding other property characteristics constant \footnote{This model is not a complete model. Controls can be added to this baseline regression once more data such as that on neighborhood quality and access to major roads are incorporated}.  Although these evidence do not necessarily point to causal relationships, it can be shown that housing price gaps exist between school districts with different school quality.
+
+\begin{table}[H]
+  \centering
+  \caption{Difference in Home Prices Between Properties in Top Tier and Bottom Tier School Districts in Chicago (2019)}
+  \label{tab:price_diff}
+  \scalebox{0.9}{%
+    \begin{tabular}{@{\extracolsep{5pt}}lccc}
+      \\[-1.8ex]\hline
+      \hline \\[-1.8ex]
+       & \multicolumn{3}{c}{\textit{Variables}} \\
+      \cline{2-4}
+      \\[-1.8ex] & Log Home Prices & Price Per Square Feet & Log Price Per Square Feet \\
+      \\[-1.8ex] & (1) & (2) & (3)\\
+      \hline \\[-1.8ex]
+      Good School District & 1.219 & 199.457 & 1.228 \\
+       & (0.049) & (6.810) & (0.048) \\
+       & & & \\
+      Building Square Feet & 0.0003 &  &  \\
+       & (0.00002) &  &  \\
+       & & & \\
+       & (0.005) & (0.747) & (0.005) \\
+       & & & \\
+      Constant & 11.625 & 268.732 & 4.942 \\
+       & (0.344) & (47.918) & (0.338) \\
+       & & & \\
+      Controls & YES & YES & YES \\
+       & & & \\
+      \hline \\[-1.8ex]
+      Observations & 6,031 & 6,031 & 6,031 \\
+      R$^{2}$ & 0.545 & 0.495 & 0.475 \\
+      Adjusted R$^{2}$ & 0.544 & 0.494 & 0.474 \\
+      Residual Std. Error & 0.759 (df = 6018) & 105.811 (df = 6019) & 0.745 (df = 6019) \\
+      F Statistic & 600.846 (df = 12; 6018) & 535.321 (df = 11; 6019) & 494.293 (df = 11; 6019) \\
+      \hline
+      \hline \\[-1.8ex]
+      \multicolumn{4}{@{}p{\textwidth}@{}}{%
+        \textbf{Note:} Controls are selected based on a hedonic price model of housing. These include: number of full baths, whether the property is affected by O’Hare noise, age, number of bedrooms, whether a basement exists, whether there is central heating, whether there is central air, construction quality, and an interaction term between whether the school is in a good district and the number of rooms.
+      } \\
+    \end{tabular}%
+  }
+\end{table}
+
+\subsection{Boundary Changes}
+In this section, I provide evidence that Chicago Public School attendance boundaries experienced changes across time. Using school boundary data from 2014 and 2019, I compared the changes in the school districts' geographic shapes and filtered for zones that scored below 0.9 using the Jaccard metric. \textbf{Fig 6} shows the school districts that experienced significant changes in boundaries from 2014 and 2019. Some zones were expanded; some zones witness a complete boundary redraw. The change is limited possibly due to the fact that we are only using data 5 years apart. It may be possible to find dramatic changes at a larger scale by bringing in more data dating back to 2005, which is publicly available. 
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/boundary.png}
+    \caption{School Districts with Significant Changes, from 2014 to 2019. The areas are colored, therefore a third color different from the listed legends indicate overlapping regions.}
+    \label{fig:enter-label}
+\end{figure}
+
+
+\subsection{Alternative School Boundary Using MCMC}
+
+I performed initial trial runs of MCMC using census tract as my base unit and use MCMC algorithm to assign alternative school districts to them. Using mean population as my constraint (the population variation cannot deviate more than 40\% from the mean) and running the Markov Chain with 1000 steps, I was able to generate the following alternative school redistricting scheme shown in \textbf{Fig 7}. As shown in the example final plan, the MCMC process produces distinct, but reasonable school boundaries from the initial school districts. 
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1\linewidth]{images/mcmc-trial.png}
+    \caption{Comparison between original high school districts in Chicago (2022-2023) and simulated alternative districts. The legend for the initial plan represents unique school ID. Legends for the example final plan represents distinct school districts. One caveat in this trial run is that the current location of the school is not yet a constraint. This is will be included in later studies and plans that fail this constraint will be omitted.}
+    \label{fig:enter-label}
+\end{figure}
+
+Generating multiple MCMC-based alternative school district plans will allow me to effectively explore reasonable boundary schemes across the space of all possible outcomes \footnote{As a trial project, I simulated 100 alternative school district plans and used weighted average income as a check variable. The project can be found \href{https://github.com/macs30123-s24/final-project-zixuan-zhou-123.git}{here}. This project finds that different school boundary assignment schemes changes the income profile of students within schools.}. 
+
+
+
+\section{Timeline and Feasibility}
+\subsection{Proposed Timeline}
+
+\begin{itemize}
+      \item \textbf{May 2025:} simulate alternative school attendance boundaries 
+      \item \textbf{Jun - Aug 2025:} more data collection \& literature review; run preliminary cross‑section RD model; finalize proposal \& apply for external funding
+      \item \textbf{Sep - Nov 2025:} full model; outline drafting
+      \item \textbf{Dec 2025 - Mar 2026:} thesis write-up and editing
+
+\end{itemize}
+
+
+
+
+\subsection{Feasibility}
+This study faces several challenges to internal validity.  To begin with, while the study aims to evaluate boundary changes using longitudinal housing data, there is a lack of housing data from 2013 and prior. Public records are limited, and private datasets are generally very expense. The Chicago Booth school houses some of the housing transaction micro-data, but further administrative process is required for access and data attainment is not guaranteed. Insufficient data and unbalanced sample size across years could significantly impact the study's results. 
+
+Secondly, running spatial RD could dramatically shrink sample size, as only homes close to the attendance boundaries are used for estimation. Further, we must also be careful when generalizing results, as RD-like designs only allow us to estimate local treatment effects (for homes around the attendance borders). Result aggregation methods must also be carefully selected and evaluated. 
+
+Although observational data may be lacking, the Monte Carlo simulations of alternative boundaries will likely proceed without barrier and is likely to generate meaningful insights. 
+
+Some technical aspects of the research design requires further academic training. I plan to enroll in courses on algorithm design, spatial data analysis, and housing policy to meet those requirements. Since the study falls within the range of social choice, I will likely also benefit from courses in economic design to better understand mechanisms behind these phenomena. 
+
+
+
+
+
+\newpage
+
+\nocite{*}
+\printbibliography
+
+\end{document}

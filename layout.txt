@@ -1,0 +1,40 @@
+.
+├── README.md
+├── images
+│   ├── 2.png
+│   ├── 3.png
+│   ├── 4.png
+│   ├── OLS.png
+│   ├── boundary.png
+│   ├── correlation.png
+│   ├── image.png
+│   ├── price.png
+│   ├── qrcode.png
+│   └── test-score.png
+├── initial-analysis
+│   ├── boundary-changes.ipynb
+│   ├── data-explore.ipynb
+│   └── raw-comparison.Rmd
+├── layout.txt
+├── proposal
+│   ├── references.bib
+│   ├── regression_table.tex
+│   ├── week1-annotated-biblio.pdf
+│   ├── week1-annotated-bibliography.tex
+│   ├── week2-Review-article-and-synthesis-matrix.tex
+│   ├── week3-Revised-RQ.tex
+│   ├── week4-data-method.tex
+│   ├── week5-literature-review-big-picture.pdf
+│   ├── week5-literature-review.tex
+│   ├── week6-initial-results-discussion.tex
+│   ├── week7-pitch.tex
+│   └── week7-slides.pdf
+├── raw-data
+│   ├── attendance-boundaries
+│   ├── demographics
+│   ├── housing-market
+│   └── school-quality
+└── temp-data
+    └── df_19_all.csv
+
+10 directories, 28 files

@@ -1,0 +1,151 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{unicode-math}
+\usepackage{tgtermes}
+\usepackage{float}
+
+
+% Title and author information
+\title{Initial Results and Discussion}
+\author{Zixuan Zhou\\
+\href{zixuanzhou@uchicago.edu}{zixuanzhou@uchicago.edu}}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+In this section, I will provide my initial descriptive analysis which supports my research question while bringing forth several key issues for future reference. 
+
+\section{Initial Results}
+
+\subsection{General Descriptives}
+
+In my initial exploratory analysis, I generated the following visualizations using Chicago Public School (CPS) attendance boundary data (school year 2019-2020), housing sale price obtained from the Cook County's Residential Sales database, and average school exam performances provided by the CPS. These graphs and tables examines the distribution of school quality and housing prices across Chicago, and provides insights on how they may be potentially correlated. 
+
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\linewidth]{images/test-score.png}
+    \caption{Elementary School Quality Distribution in Chicago, 2019}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/price.png}
+    \caption{Average Sale Price Per Square Feet by School District in Chicago, 2019}
+    \label{fig:enter-label}
+\end{figure}
+
+\textbf{Fig.1} and \textbf{Fig.2} shows the distribution of elementary school (K-8) quality (measured by test score percentile) and average home price per square foot across Chicago. The tracts in these maps represent school attendance district for a given elementary school. A rough comparison suggests that while high school quality and high home prices tend to cluster in overlapping neighborhoods, school quality appears to have a greater spatial variation - "good" and "bad" school districts can exist right alongside each other, as evidenced by districts South West and South to the city. Even in traditionally recognized good residential zones for quality education, such as areas in the City North, there exists schools whose students perform below city average. Expensive homes, however, exist in tighter clusters. The highest priced homes are located at cluster centers, and price levels gradually decrease from the center to peripheral areas. 
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.65\linewidth]{images/correlation.png}
+    \caption{Log Average Sale Price Per Square Foot by School Quality in Chicago (2019). Titles of  subplots represents the number of stories of the property.}
+    \label{fig:enter-label}
+\end{figure}
+
+Comparing the two figures allows us to see the co-occurrence between high school quality and high housing prices, which is intuitive as expensive housing is often located at desirable neighborhoods with abundant public infrastructure. The positive correlation is also supported by \textbf{Fig.3}, in which I examined the correlation between school quality and log average sale price per square foot. 
+
+To obtain a rough estimate of how much more properties in good school districts is worth compared with those in poor ones, I subset the data to only include properties in districts assigned to the best schools (exam performance of the elementary school being in the top 25\% tier) and the poorest schools (exam performance being in the bottom 25\% tier). Then, I generated a binary variable indicating whether the property is located within a good school district and estimated simple linear models as shown in \textbf{Table 1}. The covariates on property characteristics are selected based on the hedonic price model of housing. As shown in \textbf{Table 1}, compared with being in a bad school district, housing prices are significantly higher, holding other property characteristics constant \footnote{This model is not a complete model. Controls can be added to this baseline regression once more data such as that on neighborhood quality and access to major roads are incorporated}.  Although these evidence do not necessarily point to causal relationships, it can be shown that housing price gaps exist between school districts with different school quality. 
+
+\subsection{Boundary Changes}
+In this section, I provide evidence that Chicago Public School attendance boundaries experienced changes across time. Using school boundary data from 2014 and 2019, I compared the changes in the school districts' geographic shapes and filtered for zones that scored below 0.9 using the Jaccard metric. \textbf{Fig.4} shows the school districts that experienced significant changes in boundaries from 2014 and 2019. Some zones were expanded; some zones witness a complete boundary redraw. The change is limited possibly due to the fact that we are only using data 5 years apart. It may be possible to find dramatic changes at a larger scale by bringing in more data dating back to 2005, which is publicly available. 
+
+\newpage
+\begin{table}[H] 
+    \centering 
+  \caption{Difference in Home Prices Between Properties in Top Tier and Bottom Tier School Districts in Chicago (2019)} 
+  \label{} 
+\scalebox{0.9}{%
+\begin{tabular}{@{\extracolsep{5pt}}lccc} 
+\\[-1.8ex]\hline 
+\hline \\[-1.8ex] 
+ & \multicolumn{3}{c}{\textit{Variables}} \\ 
+\cline{2-4} 
+\\[-1.8ex] & Log Home Prices & Price Per Square Feet & Log Price Per Square Feet \\ 
+\\[-1.8ex] & (1) & (2) & (3)\\ 
+\hline \\[-1.8ex] 
+ Good School District & 1.219 & 199.457 & 1.228 \\ 
+  & (0.049) & (6.810) & (0.048) \\ 
+  & & & \\ 
+ Full Baths & 0.115 & 25.845 & 0.036 \\ 
+  & (0.018) & (2.186) & (0.015) \\ 
+  & & & \\ 
+ O'Hare Noise & $-$0.234 & $-$53.462 & $-$0.165 \\ 
+  & (0.059) & (8.216) & (0.058) \\ 
+  & & & \\ 
+ Age Decade & $-$0.027 & $-$2.177 & $-$0.036 \\ 
+  & (0.004) & (0.499) & (0.004) \\ 
+  & & & \\ 
+ Rooms & $-$0.019 & $-$1.592 & $-$0.010 \\ 
+  & (0.007) & (0.872) & (0.006) \\ 
+  & & & \\ 
+ Bedrooms & $-$0.025 & $-$11.792 & $-$0.050 \\ 
+  & (0.013) & (1.734) & (0.012) \\ 
+  & & & \\ 
+ Basement & $-$0.101 & $-$14.965 & $-$0.088 \\ 
+  & (0.015) & (2.017) & (0.014) \\ 
+  & & & \\ 
+ Central Heating & $-$0.013 & $-$4.669 & $-$0.036 \\ 
+  & (0.024) & (3.359) & (0.024) \\ 
+  & & & \\ 
+ Central Air & 0.381 & 60.560 & 0.317 \\ 
+  & (0.029) & (3.982) & (0.028) \\ 
+  & & & \\ 
+ Construction Quality & $-$0.124 & $-$63.572 & $-$0.069 \\ 
+  & (0.170) & (23.736) & (0.167) \\ 
+  & & & \\ 
+ Building Square Feet & 0.0003 &  &  \\ 
+  & (0.00002) &  &  \\ 
+  & & & \\ 
+ Good School District $\times$ Rooms & 0.014 & $-$1.649 & 0.007 \\ 
+  & (0.005) & (0.747) & (0.005) \\ 
+  & & & \\ 
+ Constant & 11.625 & 268.732 & 4.942 \\ 
+  & (0.344) & (47.918) & (0.338) \\ 
+  & & & \\ 
+\hline \\[-1.8ex] 
+Observations & 6,031 & 6,031 & 6,031 \\ 
+R$^{2}$ & 0.545 & 0.495 & 0.475 \\ 
+Adjusted R$^{2}$ & 0.544 & 0.494 & 0.474 \\ 
+Residual Std. Error & 0.759 (df = 6018) & 105.811 (df = 6019) & 0.745 (df = 6019) \\ 
+F Statistic & 600.846 (df = 12; 6018) & 535.321 (df = 11; 6019) & 494.293 (df = 11; 6019) \\ 
+\hline 
+\hline \\[-1.8ex] 
+\textit{Note:}  & \multicolumn{3}{r}{\textit{Controls are selected based on hedonic price mode of housing.} } \\ 
+\end{tabular}%
+}
+\end{table} 
+
+
+
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/boundary.png}
+    \caption{School Districts with Significant Changes, from 2014 to 2019}
+    \label{fig:enter-label}
+\end{figure}
+
+
+\section{Mock-up Results}
+
+\textbf{Fig.4} suggests that some schools will always have the same attendance boundary across time, which means we could effectively utilize properties in these areas as controls. Based on reviewed literature and my research design, I expect the following results:
+
+\begin{itemize}
+    \item Using cross sectional data for each year, I expect to find gaps in housing prices for properties with similar characteristics around the school attendance boundaries.
+    \item I expect properties in the control group (in neighborhoods that have stable school attendance boundaries) to experience different price trends from those in the treated group. For properties in the control group, price gaps around the boundaries will be relatively stable across time (or it may follow a certain trend, but the trend will be different in the treated). For those that experience boundary redraw or other significant boundary changes, price gaps around the boundaries will witness a significant change. I expect to see price gaps between good and less desirable districts to shrink for properties in districts frequently experiencing boundary changes.
+    \item Using Monte Carlo Simulations, I expect to also construct counterfactuals for properties in the treated group. I expect to see a significant difference between the counterfactual and the actual outcome. 
+\end{itemize}
+
+For my introduction in the proposal, I will allocate an additional section to provide a survey of the Chicago public education system. In my design, I will further explain the hedonic pricing model and finalize my reduced form equations. 
+
+\end{document}

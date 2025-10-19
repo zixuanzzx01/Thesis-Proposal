@@ -1,0 +1,100 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{indentfirst}
+
+
+% Title and author information
+\title{Research Question and Design}
+\author{Zixuan Zhou\\
+\href{zixuanzhou@uchicago.edu}{zixuanzhou@uchicago.edu}}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\section{Revised Research Question}
+
+This project will continue focusing on school choice programs and their effects on inequality. The existing literature has demonstrated the following:
+\begin{itemize}
+    \item It is clear that different choice programs/enrollment policies impact equal access to good education resources in profoundly different ways;
+    \item Policies that are believed to have widened inequality are often proximity-based, due to spatial sorting. By contrast, policies that are believed to have narrowed inequality are usually not proximity-based. It is somewhat believed that severing the tie between residence and school enrollment helps to reduce inequality. However, the result is debatable, as empirical and theoretical studies show countering results (see Avery and Pathak (2021) and Reback (2005) for details).
+    \item An important aspect missing in the current literature is the inter-temporal analysis of school choice programs. If we take into the temporal aspect into account (i.e. how school choice programs affect the spatial distribution of education resources in the long run), then what truly remains unclear is the redistribution effect of school choice programs across time. 
+
+
+
+
+\end{itemize}
+
+Based on such observations, the general research question is: \textbf{what is the\textbf{ redistribution effect} of school choice programs which focus specifically on weakening the link between residence and enrollment? }
+
+This question describes a broad field of interest. Redistribution effect needs a good measure, and it is more feasible to focus on one or two single school choice program that has been in place for a significant amount of time, but remains under-researched. To be more specific, at this stage of research, a possible specification of the question can be: 
+\begin{itemize}
+    \item \textbf{1) How do magnet school policies (or the redraw of school attendance boundaries) redistribute housing prices?}
+    \item \textbf{2) How does the adjustment of housing prices lead to in-city migration? }
+    \item \textbf{3) How does the effect differ, with respect to education at different levels (preschools, primary, junior high, high schools) and for households of different income levels?}
+\end{itemize}
+
+Here, housing prices act as a measure for redistribution effect, and the primary program of interest is the magnet school program, which has been widely adopted by cities across the world. The final question addresses effect heterogeneity. (These questions are subject to further change as more literature become included.)
+
+
+\section{Data}
+In this section, I will provide some tentative sources for data collection, and a possible research design. 
+
+
+\subsection{\textbf{Housing Market}}
+I will use a combination of Zillow Research Data and Redfin Data Center for historical housing prices in U.S. metropolitan areas with established magnet school programs (for instance, Chicago and Los Angeles). I will likely focus on years 2007 and onward, as such a time period will overlap with major census data survey periods, like American Community Survey (ACS). Necessary variables include: 
+\begin{itemize}
+    \item Housing and prices at the property level;
+    \item Property characteristics (square footage, number of bedrooms/bathrooms, age of property, neighborhood, and others included in the hedonic housing price model);
+    \item Transaction dates;
+    \item Precise geographic location (latitude and longitude)
+\end{itemize}
+These data can be partially downloaded directly. Latest data requires some scraping, but many unofficial APIs are available. 
+
+\subsection{Schools}
+\textbf{(This section needs further investigation)} For information on public school quality and enrollment policies, I will collect data from National Center for Education Statistics (NCES) and school district websites. Necessary variables include: 
+\begin{itemize}
+    \item School characteristics: locations, attendance boundaries, quality metrics (standardized test scores, graduation rates), student bodies
+    \item Year of magnet school establishment/policy implementation, if any
+    \item Policy documents on admission criteria and lottery procedures
+\end{itemize}
+
+
+\subsection{Migration and Household Information}
+My primary data source can be American Community Survey (ACS), which contains tract-level demographic information. However, note that tract-level census often do not match school attendance boundaries or real neighborhood clusters, so additional geographic boundary matching (or ``cross-walking") is necessary. IPUMS might also be a good source for microdata. Some necessary variables include:
+\begin{itemize}
+    \item Household mobility within cities (census tract to census tract)
+    \item Household characteristics: income levels, age of children, housing status (rent vs. own)
+\end{itemize}
+
+
+\subsection{Spatial Data}
+Spatial data is readily available through \href{https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html}{US Census}, where TIGER/Line Shapefiles are directly downloadable. These data are organized to have exact geographic boundaries (with latitude and longitude information), which are useful for determining spatial distances. Additionally, many studies have used satellite images to determine streets and neighborhood boundaries. Since the barrier to many past studies is determining exact school attendance boundaries, this new approach may help to provide more accurate micro-level spatial information. 
+
+For reference, see \href{https://github.com/zixuanzzx01/Detecting-Neighborhood-Migration-Pattern}{my past project} on neighborhood migration patterns which demonstrates how these data can be combined to generate meaningful analysis.
+
+\section{Design}
+Suppose we want to measure the impact of having the new, alternative option of enrolling in a magnet school (besides the existing school district method), and the magnet school is open to enrollment for all students within the city. In this case, the appearance of an alternative school can be seen as an external shock. This allow us to conduct observational studies using methods from causal inference. 
+
+Among existing literature, both RDD and DiD are common in determining the impact of such shocks on housing prices. However, both methods have limitations: when it comes to dealing with spatial data, DiD can often fail to account for the spatial characteristics of housing (regions are indicated simply by dummy variables, without accounting for more nuanced aspects such as distance to major roads or to good schools). Spatial RDD accounts for the geographic difference, but fails to account for the temporal changes of neighborhoods from different sides of the spatial boundaries. Therefore, a more robust and increasingly common approach is to use \textbf{Difference in Discontinuity}, which combines the advantages of both RDD and DiD when dealing with spatially relevant variables. 
+
+In our case, it may also be helpful to simulate counterfactuals with machine learning or other computational methods, if we wish to see how assigning the same neighborhood to different policies will affect housing prices and consequently, people's migration choices. However, this method needs further justification as current computational studies are scarce. 
+
+
+\section{Feasibility}
+A significant problem in my project will likely be missing data and data quality. Although Zillow and Redfin have open access for housing data, it can be difficult for individual users to obtain them (Zillow recently terminated individual access to its official API). Scraping is possible, but as both websites use dynamic webpages and limit the number of entries each IP is able to scrape, collecting full data will be very challenging. 
+
+Another challenge may be processing satellite images if it is used to determine geographic boundaries. Otherwise, the project seems very feasible as it does not require too much computing power; since data are all observational and open to public, it will not likely face challenges from the IRB. 
+
+\section{Possible Faculties}
+Below are two potential advisors for this project. 
+
+Professor Jens Ludwig. Professor Ludwig is a scholar of education policy and urban social issues. His research focuses on rigorous causal inference in social programs, including school interventions and housing experiments, which overlaps with the interests of this research project. 
+
+Professor Christopher R. Berry. Professor Berry is renowned for his work on metropolitan governance, municipal finance, and property markets. His research often examines how local policies affect economic outcomes, which could make him a possible advisor for a project on magnet school policy impacts on housing. 
+
+If it is possible to be advised by MACSS faculties, I believe Professor Vasselai is also a potentially good advisor for the project due to very similar methodological focuses. 
+
+\end{document}

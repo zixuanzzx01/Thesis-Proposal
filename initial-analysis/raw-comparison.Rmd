@@ -1,0 +1,87 @@
+---
+title: "raw-comparison-2019"
+output: pdf_document
+date: "2025-05-05"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Setup
+```{r}
+library(dplyr)
+library(readr)
+library(stargazer)
+library(estimatr)
+
+df_19 <- read_csv("../temp-data/df_19_all.csv")
+
+```
+# Raw Data Comparison
+In this section, I will compare the raw difference in housing prices after controlling for necessary variables.
+
+
+```{r}
+# filter for samples above and below the 75% and 25% threshold
+df_19_compare <- df_19 %>%
+  filter(
+    Average_RIT_Score >= 217 | Average_RIT_Score <= 207
+  )
+
+```
+
+```{r}
+# generate indicator of whether the property is associated with a good school or not
+df_19_compare <- df_19_compare %>%
+  mutate(
+    good = if_else(Average_RIT_Score >= 217, 1, 0)
+  )
+
+# Raw comparison with controls, 
+lm_logprice <- lm(
+  formula = logprice ~ good + `Full Baths` + `O'Hare Noise` + `Age Decade` + `Rooms` + `Bedrooms` + `Basement` + `Central Heating`+ `Central Air` + `Construction Quality` + `good`:`Rooms` + `Building Square Feet`, 
+  data = df_19_compare
+  )
+summary(lm_logprice)
+```
+
+```{r}
+
+lm_sqft <- lm(
+  formula = price_per_sqft ~ good + `Full Baths` + `O'Hare Noise` + `Age Decade` + `Rooms` + `Bedrooms` + `Basement` + `Central Heating`+ `Central Air` + `Construction Quality` + `good`:`Rooms`, 
+  data = df_19_compare
+  )
+summary(lm_sqft)
+
+```
+
+```{r}
+lm_log_sqft <- lm(
+  formula = logprice_per_sqft ~ good + `Full Baths` + `O'Hare Noise` + `Age Decade` + `Rooms` + `Bedrooms` + `Basement` + `Central Heating`+ `Central Air` + `Construction Quality` + `good`:`Rooms`, 
+  data = df_19_compare
+  )
+summary(lm_log_sqft)
+```
+We see a significant difference in prices between properties in good and bad school districts after controlling for several variables frequently included in the hedonic housing price model.
+=
+```{r}
+names(coef(lm_logprice))
+```
+```{r}
+names(coef(lm_sqft))
+```
+
+
+```{r}
+stargazer(
+  lm_logprice, lm_sqft, lm_log_sqft,
+  type = "latex",
+  star.cutoffs = NA,
+  title = "Difference in Log Home Prices in 2019",
+  dep.var.labels   = "Log Home Prices",
+  digits = 3,
+  out = "regression_table.tex"
+)
+```
+
